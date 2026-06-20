@@ -23,3 +23,9 @@ function divide(figA, figB) {
     return figA / figB;
 
 };
+
+function operate(figA, figB, func) {
+
+    return func(figA, figB);
+
+};
