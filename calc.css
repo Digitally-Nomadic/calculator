@@ -1,11 +1,14 @@
 body {
-
+    display:flex;
+    justify-content:center;
 }
 
 .alphaContainer {
 
-    display: flex;
+    box-sizing:border-box;
     
+    width:75px;
+    display: flex;
 
 }
 
@@ -13,11 +16,19 @@ body {
 
     display: inline-block;
     height: 20px;
-    width: 45px;
+    width: 125px;
     
 
 }
 
 .deltaContainer {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.epsilonContainer {
+    display: flex;
+    flex-direction: column;
 
 }
