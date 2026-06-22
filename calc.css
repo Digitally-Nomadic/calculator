@@ -1,0 +1,23 @@
+body {
+
+}
+
+.alphaContainer {
+
+    display: flex;
+    
+
+}
+
+.display {
+
+    display: inline-block;
+    height: 20px;
+    width: 45px;
+    
+
+}
+
+.deltaContainer {
+
+}
