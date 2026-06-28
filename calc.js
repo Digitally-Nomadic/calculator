@@ -24,8 +24,11 @@ function divide(figA, figB) {
 
 };
 
-function operate(figA, figB, func) {
+function operate(figA, func, figB) {
 
     return func(figA, figB);
 
 };
+
+let nums = document.querySelector('.numerals');
+nums.addEventListener('click');

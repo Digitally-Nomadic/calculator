@@ -1,3 +1,8 @@
+button {
+    height:35px;
+    width:35px;
+}
+
 body {
     display:flex;
     justify-content:center;
@@ -6,18 +11,21 @@ body {
 .containerZero {
     display:flex;
     flex-direction:column;
-    height:500px;
+    height:300px;
     width:250px;
-    
+    justify-content:space-between;
+    align-items:stretch;
 }
 
 .display {
     display:inline-block;
+    height:35px;
+    width:250px;
     
 }
 
-.numerals.operators {
-
-    flex-grow:1;
+.numerals.operators.setting {
+   
 
 }
+
