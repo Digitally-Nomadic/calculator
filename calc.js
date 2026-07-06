@@ -31,18 +31,9 @@ function operate(figA, func, figB) {
 };
 
 let operator = document.querySelector('.operators');
-let settings = document.querySelector('.settings')
+let settings = document.querySelector('.settings');
 let display = document.querySelector('.display');
 let numerals = document.querySelector('.numerals');
-numerals.addEventListener('click' () => {
 
-});
-settings.addEventListener('click' () => {
+let bttnInputs = document.querySelectorAll('button');
 
-});
-display.addEventListener('click' () => {
-
-});
-operator.addEventListener('click' () => {
-
-});
