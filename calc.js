@@ -1,5 +1,19 @@
 'use strict'
 
+let operator = document.querySelector('.operators');
+let settings = document.querySelector('.settings');
+let display = document.querySelector('.display');
+let numerals = document.querySelector('.numerals');
+
+numerals.addEventListener
+
+let val1 = [];
+let int1 = convertVal(val1);
+let ops = '';
+let val2 = [];
+let int2 = convertVal(val2);
+
+
 function add(figA, figB) {
 
     return figA + figB;
@@ -20,9 +34,10 @@ function multiply(figA, figB) {
 
 function divide(figA, figB) {
 
-    return figA / figB;
+    return figB !== 0 ? figA / figB : null;
 
-};
+}
+
 
 function operate(figA, func, figB) {
 
@@ -30,10 +45,6 @@ function operate(figA, func, figB) {
 
 };
 
-let operator = document.querySelector('.operators');
-let settings = document.querySelector('.settings');
-let display = document.querySelector('.display');
-let numerals = document.querySelector('.numerals');
-
-let bttnInputs = document.querySelectorAll('button');
-
+function convertVal (value) {
+    Number(value.join(''));
+}
