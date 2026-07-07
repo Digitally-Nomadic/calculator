@@ -4,8 +4,10 @@ let operator = document.querySelector('.operators');
 let settings = document.querySelector('.settings');
 let display = document.querySelector('.display');
 let numerals = document.querySelector('.numerals');
+let adder = document.querySelector('adder');
 
-numerals.addEventListener
+
+
 
 let val1 = [];
 let int1 = convertVal(val1);
