@@ -61,4 +61,6 @@ function convertVal (value) {
     Number(value.join(''));
 }
 
-
+function createVal (arr, element) {
+    arr.push(element.dataset.value)
+};
