@@ -1,10 +1,21 @@
 'use strict'
 
 let operator = document.querySelector('.operators');
+let adder = document.querySelector('.adder');
+let subber = document.querySelector('.subber');
+let multiplier = document.querySelector('.multiplier');
+let divider = document.querySelector('.divider')
+
 let settings = document.querySelector('.settings');
+let clear = document.querySelector('.clear');
+let backspace = document.querySelector('.backspace');
+let equalize = document.querySelector('.equalize');
+let decima = document.querySelector('.decima');
+
 let display = document.querySelector('.display');
+
 let numerals = document.querySelector('.numerals');
-let adder = document.querySelector('adder');
+
 
 
 
@@ -40,7 +51,6 @@ function divide(figA, figB) {
 
 }
 
-
 function operate(figA, func, figB) {
 
     return func(figA, figB);
@@ -50,3 +60,5 @@ function operate(figA, func, figB) {
 function convertVal (value) {
     Number(value.join(''));
 }
+
+
