@@ -16,6 +16,10 @@ let display = document.querySelector('.display');
 
 let numerals = document.querySelector('.numerals');
 
+backspace.addEventListener('click', removeVal);
+
+numerals.addEventListener('click', createVal);
+
 
 
 
@@ -59,8 +63,14 @@ function operate(figA, func, figB) {
 
 function convertVal (value) {
     Number(value.join(''));
-}
+};
 
 function createVal (arr, element) {
     arr.push(element.dataset.value)
 };
+
+function removeVal (arr, element) {
+    arr.pop(element.dataset.value)
+};
+
+
