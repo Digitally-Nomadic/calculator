@@ -1,63 +1,82 @@
 'use strict'
 
 let operator = document.querySelector('.operators');
-let adder = document.querySelector('.adder');
-let subber = document.querySelector('.subber');
-let multiplier = document.querySelector('.multiplier');
-let divider = document.querySelector('.divider')
+let adder = document.querySelector('#adder');
+let subber = document.querySelector('#subber');
+let multiplier = document.querySelector('#multiplier');
+let divider = document.querySelector('#divider')
 
 let settings = document.querySelector('.settings');
-let clear = document.querySelector('.clear');
-let backspace = document.querySelector('.backspace');
-let equalize = document.querySelector('.equalize');
-let decima = document.querySelector('.decima');
+let clear = document.querySelector('#clear');
+let backspace = document.querySelector('#backspace');
+let equalize = document.querySelector('#equalize');
+let decima = document.querySelector('#decima');
 
 let display = document.querySelector('.display');
 
 let numerals = document.querySelector('.numerals');
 
-backspace.addEventListener('click', removeVal);
+backspace.addEventListener('click', ()=> {
+    ops === '' ? valA.pop() : valB.pop();
+} );
 
-numerals.addEventListener('click', createVal);
+numerals.addEventListener('click', ops === '' ? valA.push(numerals.dataset.value) : valB.push(numerals.dataset.value));
 
 
 
 
-
-let val1 = [];
-let int1 = convertVal(val1);
+let valA = [];
+let intA = convertVal(valA);
 let ops = '';
-let val2 = [];
-let int2 = convertVal(val2);
+let valB = [];
+let intB = convertVal(valB);
+let result = '';
 
 
-function add(figA, figB) {
+function add(a, b) {
 
-    return figA + figB;
-
-};
-
-function subtract(figA, figB) {
-
-    return figA - figB;
+    return a + b;
 
 };
 
-function multiply(figA, figB) {
+function subtract(a, b) {
 
-    return figA * figB;
+    return a - b;
 
 };
 
-function divide(figA, figB) {
+function multiply(a, b) {
 
-    return figB !== 0 ? figA / figB : null;
+    return a * b;
+
+};
+
+function divide(a, b) {
+
+    return b !== 0 ? a / b : null;
 
 }
 
 function operate(figA, func, figB) {
 
-    return func(figA, figB);
+    if (figA || figB === "") return;
+
+    switch(func){
+        case add:
+            add(figA, figB)
+            break;
+        case subtract:
+            subtract(figA, figB);
+            break;
+        case multiply:
+            multiply(figA, figB);
+            break;
+        case divide:
+            divide(figA, figB);
+            break;
+
+    }
+    
 
 };
 
@@ -65,12 +84,5 @@ function convertVal (value) {
     Number(value.join(''));
 };
 
-function createVal (arr, element) {
-    arr.push(element.dataset.value)
-};
-
-function removeVal (arr, element) {
-    arr.pop(element.dataset.value)
-};
 
 
