@@ -1,10 +1,14 @@
 'use strict'
 
 let valA = [];
-let num1 = Number(valA.join(''));
 let ops = '';
 let valB = [];
-let num2 = Number(valB.join(''));
+let errorCheck = false;
+let numTwo = false;
+let calculationCheck = false;
+
+let numeralBttn = document.querySelectorAll(".numerals");
+let 
 
 
 function add (a, b) {
@@ -24,15 +28,40 @@ function multiply (a, b) {
 
 function divide (a, b) {
    
-    return b !== 0 ? a / b : 'ERROR' 
+    return b !== 0 ? a / b : (errorCheck = true && 'ERROR'); 
 };
 
 function operate (figA, func, figB) {
 
-    let answer = func(figA, figB);
+    if (func = "+"){
+        return add(figA, figB);
+    } else if (func === "-"){
+        return subtract(figA, figB);
+    } else if (func === "*"){
+        return multiply(figA, figB);
+    } else if (func === "/"){
+        return divide(figA, figB);
+    } else {
+        return "ERROR";
+    };
 
-    return answer;
-    
+};
+
+function calculatorState(evnt){
+//using the
+    let identifier = evnt.target
+    let pullValue = identifier.getAttribute("data-value")
+
+    if (pullValue === "."){
+        if(!numTwo){
+            if (valA.includes(".")){
+                return;
+            }
+            else if (valB.includes(".")){
+                return;
+            }
+        }
+    }
 
 };
 
