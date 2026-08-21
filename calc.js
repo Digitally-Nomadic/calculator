@@ -140,8 +140,44 @@ function opsManager(event){
 };
 
 function calculate() {
+    let result = '';
+
+/*converts valA and valB arrays into floatpoints */
+    let num1 = parseFloat(valA.join(''));
+    let num2 = parseFloat(valB.join(''));  
+/*cancels running of function if error is detected*/
+    if(errorCheck) {
+        return
+    };
+/* caculation instructions */    
+    if(valB.length === 0){
+        result = valB
+    } else {
+        result = operate(num1, ops, num2)
+    };
+/*guards against calculating with nothing entered */
+    if(valA.length === 0 && ops === '' && valB.length === 0) {
+        display.textContent = 0
+        return
+    };
+/*prevents new number from growing past 12 characters */
+    if(result.length >= 12) {
+        result = result.slice(0, 12) + '...'
+    };
+
+/*flag flipped to true to prevent result combining with new number*/    
+    calculated = true;
+/*updates display and clears variables*/
+    display.textContent = result;
+
+    valA = result;
+    valB = [];
+    ops = '';
+    numTwo = false;
 
 };
+
+
 
 
 
