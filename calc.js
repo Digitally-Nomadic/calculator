@@ -109,8 +109,39 @@ afterwards*/
 
 function opsManager(event){
 
+/*stops function if error is detectec*/
+    if (errorCheck) {
+        return
+    }
+/*allows calculation if there is a second integer*/
+    if(numTwo) {
+        calculate()
+    }
+/*stops function if there is only one integer*/
+    if (valA.length === 0) {
+        return
+    }
+
+    if(calculated) {
+        display.textContent = valA
+        calculated = false
+    }
+/*switches numTwo flag to true so calculations can happen*/
+    numTwo = true
+
+/*stores operator for further calculation*/
+    let identifier = event.target
+    ops = identifier.getAttribute("data-value")
+
+/*updates display to match*/
+    display.textContent += ` ${ops} `
+
+
 };
 
+function calculate() {
+
+};
 
 
 
