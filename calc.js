@@ -55,10 +55,10 @@ function operate (a, func, b) {
 
 };
 
-function calculatorState(evnt){
+function calculatorState(event){
 /*using the target property with the getAttribute method to get html data
 pulled to the javascript side*/ 
-    let identifier = evnt.target;
+    let identifier = event.target;
     let pullValue = identifier.getAttribute("data-value");
 
 /*Using nested if statements and numTwo boolean flag to check
@@ -79,7 +79,7 @@ afterwards*/
         screenClear()
         errorCheck = false
     };
-
+/*Clears calculator for new numbers if just calculated */
     if (calculated){
         if (!ops){
             valA = [];
@@ -91,7 +91,30 @@ afterwards*/
 
     };
 
+    if(!numTwo){
+        if(valA.length >= 10){
+            return
+        }
+        valA.push(pullValue)
+    } else {
+        if(valB.length >= 10){
+            return
+        } 
+        valB.push(pullValue)
+    }
+
+/*updates display to reflect inputs*/
+    display.textContent += pullValue
+}
+
+function opsManager(event){
+
 };
+
+
+
+
+
 
 
 
