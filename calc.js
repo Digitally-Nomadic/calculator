@@ -8,21 +8,17 @@ let numTwo = false;
 let calculated = false;
 
 /*references to all buttons as variables */
-let numBttn = document.querySelectorAll(".numerals");
-let opBttn = document.querySelectorAll(".operators");
+let numBttn = document.querySelectorAll(".numerals button");
+let opBttn = document.querySelectorAll(".operators button");
 let clearBttn = document.querySelector("#clear");
 let backSpaceBttn = document.querySelector("#backspace");
 let equalsBttn = document.querySelector("#equals");
 let display = document.querySelector(".display");
 
 /*buttons that call each function of the calculator */
-numBttn.forEach(button =>{
-    button.addEventListener('click', calculatorState)
-});
+numBttn.forEach(button => button.addEventListener('click', calculatorState));
 
-opBttn.forEach(button =>{
-    button.addEventListener('click', opsManager)
-});
+opBttn.forEach(button => button.addEventListener('click', opsManager));
 
 clearBttn.addEventListener('click', reset);
 
@@ -56,165 +52,74 @@ function divide (a, b) {
 /*manages calling of above functions */
 function operate (a, func, b) {
 
-    if (func === "+"){
-        return add(a, b);
-    } else if (func === "-"){
-        return subtract(a, b);
-    } else if (func === "*"){
-        return multiply(a, b);
-    } else if (func === "/"){
-        return divide(a, b);
-    } else {
-        return "ERROR";
-    };
+   switch (func){
+    case '+': return add(a, b);
+    case '-': return subtract(a, b);
+    case '*': return multiply(a, b);
+    case '/': return divide(a, b);
+    default: return 'ERROR';
+   }
 
 };
 
 function calculatorState(event){
 /*using the target property with the getAttribute method to get html data
 pulled to the javascript side*/ 
-    let identifier = event.target;
-    let pullValue = identifier.getAttribute("data-value");
+    let pullValue = event.target.getAttribute("data-value");
+    if (!pullValue) return;
 
-/*Using nested if statements and numTwo boolean flag to check
-and prevent either number from getting mutiple decimals*/
-    if (pullValue === '.'){
-        if(!numTwo){
-            if(valA.includes('.')){
-                return
-            }
-        } else if (valB.includes('.')){
-            return
-        }
-    };
-/*Causes calculator to reset if an error is detected and the
-errorCheck boolean flag is flipped. Flipps it back to false
-afterwards*/
-    if (errorCheck){
-        screenClear()
-        errorCheck = false
-    };
-/*Clears calculator for new numbers if just calculated */
+    if (errorCheck) reset();
+
     if (calculated){
-        if (!ops){
-            valA = [];
-        }
+        if (!ops) valA = [];
         valB = [];
         numTwo = false;
-        calculated  = false;
-        display.textContent = "";
-
-    };
-
-    if(!numTwo){
-        if(valA.length >= 10){
-            return
-        }
-        valA.push(pullValue)
-    } else {
-        if(valB.length >= 10){
-            return
-        } 
-        valB.push(pullValue)
+        calculated = false;
     }
+/*assigns a target for number pushing based on truth state of numTwo boolean */
+    let currentArray = numTwo ? valB : valA;
+    if (pullValue === '.' && currentArray.includes('.')) return;
+    if (currentArray.length >= 10) return;
 
-/*updates display to reflect inputs*/
-    display.textContent += pullValue
-}
-
+    currentArray.push(pullValue);
+    updateDisplay();
+};
+/*handles the state after an operator has been chosen. prevents an
+operator from being chosen if there is an error or no first 
+operand*/
 function opsManager(event){
+    if (errorCheck || valA.length === 0) return;
 
-/*stops function if error is detectec*/
-    if (errorCheck) {
-        return
-    }
-/*allows calculation if there is a second integer*/
-    if(numTwo) {
-        calculate()
-    }
-/*stops function if there is only one integer*/
-    if (valA.length === 0) {
-        return
-    }
+    let pullValue = event.target.getAttribute("data-value");
+    if (!pullValue) return;
 
-    if(calculated) {
-        display.textContent = valA
-        calculated = false
-    }
-/*switches numTwo flag to true so calculations can happen*/
-    numTwo = true
+    if (numTwo && valB.length > 0) calculate();
 
-/*stores operator for further calculation*/
-    let identifier = event.target
-    ops = identifier.getAttribute("data-value")
-
-/*updates display to match*/
-    display.textContent += ` ${ops} `
-
-
-};
-
-function calculate() {
-    let result = '';
-
-/*converts valA and valB arrays into floatpoints */
-    let num1 = parseFloat(valA.join(''));
-    let num2 = parseFloat(valB.join(''));  
-/*cancels running of function if error is detected*/
-    if(errorCheck) {
-        return
-    };
-/* caculation instructions */    
-    if(valB.length === 0){
-        result = valB
-    } else {
-        result = operate(num1, ops, num2)
-    };
-/*guards against calculating with nothing entered */
-    if(valA.length === 0 && ops === '' && valB.length === 0) {
-        display.textContent = 0
-        return
-    };
-/*prevents new number from growing past 12 characters */
-    if(result.length >= 12) {
-        result = result.slice(0, 12) + '...'
-    };
-
-/*flag flipped to true to prevent result combining with new number*/    
-    calculated = true;
-/*updates display and clears variables*/
-    display.textContent = result;
-
-    valA = result;
-    valB = [];
-    ops = '';
-    numTwo = false;
-
-};
-
-/*set Calculator back to zero*/
-function reset() {
-    valA = [];
-    valB = [];
-    ops = '';
-    result = '';
-    numTwo = false;
+    ops = pullValue;
+    numTwo = true;
     calculated = false;
-    errorCheck = false;
-    display.textContent = '';
-
-}
-/*removes last character entered */
-function removeLast() {
-    if(valB.length !== 0){
-        valB = valB.pop()
-    } else if (ops !== '' && valB.length === 0){
-        ops = ops.slice(0, -1)
-    } else if (valA.length !== 0 && ops === '' && valB.length === 0){
-        valA = valA.pop()
-    } 
-
+    updateDisplay();
 };
+
+function calculate(){
+    if (errorCheck || valA.length === 0 || valB.length === 0) return;
+
+    let num1 = parseFloat(valA.join(''));
+    let num2 = parseFloat(valB.join(''));
+    let result = operate(num1, ops, num2);
+
+    if (errorCheck){
+        display.textContent = result;
+        return;
+    }
+
+    let resStr = String(result);
+    if (resStr.length > 12) resStr = resStr.slice(0, 12);
+
+    display.textContent = resStr
+};
+
+
 
 
 
