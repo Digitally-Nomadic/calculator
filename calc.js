@@ -177,6 +177,29 @@ function calculate() {
 
 };
 
+/*set Calculator back to zero*/
+function reset() {
+    valA = [];
+    valB = [];
+    ops = '';
+    result = '';
+    numTwo = false;
+    calculated = false;
+    errorCheck = false;
+    display.textContent = '';
+
+}
+/*removes last character entered */
+function removeLast() {
+    if(valB.length !== 0){
+        valB = valB.pop()
+    } else if (ops !== '' && valB.length === 0){
+        ops = ops.slice(0, -1)
+    } else if (valA.length !== 0 && ops === '' && valB.length === 0){
+        valA = valA.pop()
+    } 
+
+};
 
 
 
