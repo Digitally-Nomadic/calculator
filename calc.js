@@ -15,6 +15,21 @@ let backSpaceBttn = document.querySelector("#backspace");
 let equalsBttn = document.querySelector("#equals");
 let display = document.querySelector(".display");
 
+/*buttons that call each function of the calculator */
+numBttn.forEach(button =>{
+    button.addEventListener('click', calculatorState)
+});
+
+opBttn.forEach(button =>{
+    button.addEventListener('click', opsManager)
+});
+
+clearBttn.addEventListener('click', reset);
+
+backSpaceBttn.addEventListener('click', removeLast);
+
+equalsBttn.addEventListener('click', calculate)
+
 
 /*generic arithemtic functions for the calculator*/
 function add (a, b) {
