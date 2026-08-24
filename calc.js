@@ -52,7 +52,7 @@ function divide (a, b) {
 /*manages calling of above functions */
 function operate (a, func, b) {
 
-   switch (func){
+   switch (func) {
     case '+': return add(a, b);
     case '-': return subtract(a, b);
     case '*': return multiply(a, b);
@@ -62,7 +62,7 @@ function operate (a, func, b) {
 
 };
 
-function calculatorState(event){
+function calculatorState(event) { 
 /*using the target property with the getAttribute method to get html data
 pulled to the javascript side*/ 
     let pullValue = event.target.getAttribute("data-value");
@@ -87,7 +87,7 @@ pulled to the javascript side*/
 /*handles the state after an operator has been chosen. prevents an
 operator from being chosen if there is an error or no first 
 operand*/
-function opsManager(event){
+function opsManager(event) {
     if (errorCheck || valA.length === 0) return;
 
     let pullValue = event.target.getAttribute("data-value");
@@ -101,14 +101,14 @@ function opsManager(event){
     updateDisplay();
 };
 
-function calculate(){
+function calculate() {
     if (errorCheck || valA.length === 0 || valB.length === 0) return;
 
     let num1 = parseFloat(valA.join(''));
     let num2 = parseFloat(valB.join(''));
     let result = operate(num1, ops, num2);
 
-    if (errorCheck){
+    if (errorCheck) {
         display.textContent = result;
         return;
     }
@@ -116,10 +116,45 @@ function calculate(){
     let resStr = String(result);
     if (resStr.length > 12) resStr = resStr.slice(0, 12);
 
-    display.textContent = resStr
+    display.textContent = resStr;
+    valA = resStr.split('');
+    valB = [];
+    ops = '';
+    numTwo = false;
+    calculated = true;
 };
+/*initiates a total wipe of variables and resets boolean values */
+function reset() {
+    valA = [];
+    valB = [];
+    ops = '';
+    numTwo = false;
+    calculated = false;
+    errorCheck = false;
+    display.textContent = '';
+};
+/*mangages the removal of individual characters one at a time */
+function removeLast() {
+    if (errorCheck) { reset(); return; }
 
-
+    if (valB.length > 0) {
+        valB.pop();
+    } else if (ops !== '') {
+        ops = '';
+        numTwo = false;
+    } else if (valA.length > 0) {
+        valA.pop();
+    }
+    updateDisplay();
+};
+/*develops a visual representation of the calculation through
+template literals */
+function updateDisplay() {
+    let first = valA.join('');
+    let op = ops ? `${ops}` : '';
+    let second = valB.join('');
+    display.textContent = `${first}${op}${second}`
+};
 
 
 
